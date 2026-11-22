@@ -28,3 +28,9 @@ It pushed me to plan before I code. Writing the pseudocode and doing the runtime
 **How has your work on this project evolved the way you write programs that are maintainable, readable, and adaptable?**
 
 I kept each function to a single job, loading the file, sorting and printing the list, and looking up one course, which makes the code easier to read and change. I validated the input so malformed records are rejected instead of corrupting the data structure, used clear camelCase names, and wrote comments that explain why a piece of code exists rather than restating the obvious. Because the responsibilities are separated, swapping the vector for a different structure later would only touch the load and print functions instead of the whole program.
+
+## Copyright
+
+Copyright (c) 2026 Michael Miller. All rights reserved.
+
+This code is shared publicly for portfolio review only. No license is granted to copy, modify, or redistribute it.
