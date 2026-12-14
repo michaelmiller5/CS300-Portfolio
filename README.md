@@ -7,6 +7,26 @@ Portfolio artifacts from SNHU CS 300. This repository holds two pieces of work f
 
 Together these show the planning and the build for the same problem: picking the right data structure, then coding it.
 
+
+## CS 499 Capstone Enhancement: Algorithms and Data Structures
+
+This program is the algorithms and data structures artifact in my [CS 499 ePortfolio](https://michaelmiller5.github.io/). The full narrative is on the [Algorithms and Data Structures page](https://michaelmiller5.github.io/algorithms.html).
+
+| Folder | Contents |
+|---|---|
+| [`Original`](Original) | `ProjectTwo.cpp` as submitted in CS 300, with the course data file |
+| [`Enhanced`](Enhanced) | The enhanced `ProjectTwo.cpp`, the course data file, and `test_invalid_data.csv` for demonstrating validation |
+
+**What changed in the enhanced version**
+
+- **Custom hash table** (separate chaining, FNV-1a hashing, prime-sized resizing at a 0.75 load factor) for O(1) average course lookups, replacing an O(n) linear search.
+- **Custom AVL tree** for sorted output in O(n) by in-order traversal, replacing a full copy and re-sort on every request. The tree stores pointers to the hash table's records, so each course is stored once.
+- **Prerequisite graph:** a new menu option prints a course's full prerequisite chain in a valid order using depth-first search (O(V + E)), and circular prerequisites are detected and rejected at load time.
+- **Benchmark:** a menu option times the original vector design against the new structures on 10,000 generated courses (about 200 times faster lookups and 10 times faster sorted output in a release build; AVL height 14 with sorted input).
+- **Cleanup:** loading is split into read, validate, and cycle-check steps; course numbers are normalized to uppercase at load time; menu options are named constants.
+
+**Build and run:** compile `Enhanced/ProjectTwo.cpp` as C++14 or later (for example, `g++ -std=c++14 -O2 ProjectTwo.cpp -o planner`, or add it to an empty Visual Studio project and build in Release). Choose option 1 and enter `CS 300 ABCU_Advising_Program_Input.csv`, or `test_invalid_data.csv` to see the validation messages.
+
 ## Reflection
 
 **What was the problem you were solving in the projects for this course?**
